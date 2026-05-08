@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Precio de Frutas</title>
+</head>
+<body>
+    <h3><a href="index.html" style="color: black;">Menu de inicio</a></h3>
+
+    <h2>Selecciona una fruta</h2>
+    <h4>
+        1.-Manzana
+        <br>
+        2.-Naranja
+        <br>
+        3.-Banana
+        <br>
+        4.-Pera
+        <br>
+        5.-Sandía
+    </h4>
+    <select id="fruta">
+        <option value="1">Manzana</option>
+        <option value="2">Naranja</option>
+        <option value="3">Banana</option>
+        <option value="4">Pera</option>
+        <option value="5">Sandía</option>
+    </select>
+    <button onclick="mostrarPrecio()">Ver precio</button>
+    <h3 id="precio"></h3>
+
+    <script>
+        function mostrarPrecio() {
+            let opcion = parseInt(document.getElementById('fruta').value);
+            let precio = "";
+            switch(opcion) {
+                case 1: precio = "Manzana: $15"; break;
+                case 2: precio = "Naranja: $12"; break;
+                case 3: precio = "Banana: $10"; break;
+                case 4: precio = "Pera: $18"; break;
+                case 5: precio = "Sandía: $40"; break;
+                default: precio = "Selecciona una fruta válida";
+            }
+            document.getElementById('precio').innerText = precio;
+        }
+    </script>
+</body>
+</html>

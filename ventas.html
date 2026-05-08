@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ventas - Donas Cuervo TIC</title>
+</head>
+<body>
+    <h3><a href="index.html" style="color: black;">Menu de inicio</a></h3>
+
+    <h2>Ventas de Donas CuervoTIC</h2>
+
+    <label>Sucursal 1:</label>
+    <input type="number" id="sucursal1" value="0">
+    <br><br>
+
+    <label>Sucursal 2:</label>
+    <input type="number" id="sucursal2" value="0">
+    <br><br>
+
+    <label>Sucursal 3:</label>
+    <input type="number" id="sucursal3" value="0">
+    <br><br>
+
+    <label>Sucursal 4:</label>
+    <input type="number" id="sucursal4" value="0">
+    <br><br>
+
+    <label>Sucursal 5:</label>
+    <input type="number" id="sucursal5" value="0">
+    <br><br>
+
+    <label>Sucursal 6:</label>
+    <input type="number" id="sucursal6" value="0">
+    <br><br>
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div id="resultado" style="margin-top: 20px;"></div>
+
+    <script>
+        function calcular() {
+            let s1 = parseFloat(document.getElementById('sucursal1').value) || 0;
+            let s2 = parseFloat(document.getElementById('sucursal2').value) || 0;
+            let s3 = parseFloat(document.getElementById('sucursal3').value) || 0;
+            let s4 = parseFloat(document.getElementById('sucursal4').value) || 0;
+            let s5 = parseFloat(document.getElementById('sucursal5').value) || 0;
+            let s6 = parseFloat(document.getElementById('sucursal6').value) || 0;
+
+            let total = s1 + s2 + s3 + s4 + s5 + s6;
+
+            let salida = `
+                <h3>Reporte del día</h3>
+                Sucursal 1: ${s1}<br>
+                Sucursal 2: ${s2}<br>
+                Sucursal 3: ${s3}<br>
+                Sucursal 4: ${s4}<br>
+                Sucursal 5: ${s5}<br>
+                Sucursal 6: ${s6}<br>
+                <strong>Total: ${total}</strong>
+            `;
+
+            document.getElementById('resultado').innerHTML = salida;
+        }
+    </script>
+
+</body>
+</html>

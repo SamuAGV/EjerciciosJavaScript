@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Boleta Estudiantil</title>
+</head>
+<body>
+    <h3><a href="index.html" style="color: black;">Menu de inicio</a></h3>
+
+    <h1>Bienvenido a tu boletín estudiantil del cuatrimestre</h1>
+    <p><strong>Alumno:</strong> Samuel Antonio Garduño Viviana</p>
+    <p><strong>Notas:</strong> 8, 9, 7, 9, 8, 10, 9</p>
+
+    <button onclick="calcularPromedio()">Calcular promedio</button>
+    <button onclick="notaMasAlta()">Buscar nota más alta</button>
+    <button onclick="consultarExtras()">Consultar EXTRAS</button>
+
+    <h3 id="resultadoBoleta"></h3>
+
+    <script>
+        const notas = [8, 9, 7, 9, 8, 10, 9];
+
+        function calcularPromedio() {
+            let suma = notas.reduce((a, b) => a + b, 0);
+            let promedio = suma / notas.length;
+            document.getElementById('resultadoBoleta').innerHTML = `Promedio: ${promedio.toFixed(2)}`;
+        }
+
+        function notaMasAlta() {
+            let alta = Math.max(...notas);
+            document.getElementById('resultadoBoleta').innerHTML = `Nota más alta: ${alta}`;
+        }
+
+        function consultarExtras() {
+            let extras = notas.filter(n => n === 10);
+            if (extras.length > 0) {
+                document.getElementById('resultadoBoleta').innerHTML = `¡Sí! Hubo ${extras.length} extra(s) (calificación 10).`;
+            } else {
+                document.getElementById('resultadoBoleta').innerHTML = `No hubo EXTRAS (calificación 10).`;
+            }
+        }
+    </script>
+</body>
+</html>
